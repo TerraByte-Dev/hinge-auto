@@ -10,7 +10,7 @@ The same JSON tool schema as the Anthropic backend is used (via
 `judge_common.DECIDE_INPUT_SCHEMA`), but Ollama's tool format is
 OpenAI-compatible so it gets wrapped differently.
 
-Honest tradeoff vs Anthropic: open vision models (`qwen2.5-vl`,
+Honest tradeoff vs Anthropic: open vision models (`qwen2.5vl`,
 `llama3.2-vision`) are noticeably less reliable at extracting structured
 output across a 7-frame profile, and the opener writing is weaker. Cost
 is the win — free if you self-host or stay inside Ollama Cloud's free
@@ -18,7 +18,7 @@ tier.
 
 Set in config.py:
   JUDGE_BACKEND = "ollama"
-  OLLAMA_MODEL  = "qwen2.5-vl"        # or "llama3.2-vision"
+  OLLAMA_MODEL  = "qwen2.5vl"         # or "llama3.2-vision"
   OLLAMA_HOST   = None                # default localhost; cloud:
                                       # "https://ollama.com"
 
@@ -101,7 +101,7 @@ def _decision_from_args(args: dict, usage: dict) -> Decision:
 def judge(frames: list[bytes]) -> Decision:
     """Given an ordered list of PNG frames of one profile, return a Decision."""
     client = _client()
-    model = getattr(config, "OLLAMA_MODEL", "qwen2.5-vl")
+    model = getattr(config, "OLLAMA_MODEL", "qwen2.5vl")
 
     user_text = (
         f"Above are {len(frames)} screenshots of one Hinge profile, in order "
@@ -173,6 +173,6 @@ def judge(frames: list[bytes]) -> Decision:
 
     raise RuntimeError(
         f"Ollama ({model}) did not return a usable submit_decision call. "
-        f"Try a different OLLAMA_MODEL (e.g. 'qwen2.5-vl:7b' or "
+        f"Try a different OLLAMA_MODEL (e.g. 'qwen2.5vl:7b' or "
         f"'llama3.2-vision:11b') or check that the model is pulled."
     )
