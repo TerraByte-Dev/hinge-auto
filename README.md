@@ -245,7 +245,14 @@ use the corresponding optional features:
 The location picker (`locations.py`) needs a hand-rolled
 `location_coords.json`. A schema is at `location_coords.json.example` — copy
 it, rename, fill in pixel coords from a `calibrate.py` screenshot. (No
-interactive helper exists for this one yet; PRs welcome.)
+interactive helper exists for this one yet; PRs welcome.) Then copy
+`locations.json.example` to `locations.json` (short city names plus named
+rotation paths) and use:
+
+- `python main.py --location <name>` — set Hinge's "My neighborhood" to that
+  city before the loop starts. Out-of-area moves need Hinge+/X.
+- `python main.py --rotate <path>` — when Hinge says you've seen everyone,
+  advance to the next city in that `_rotations` path (loops back at the end).
 
 ## Architecture
 
@@ -332,8 +339,10 @@ Setup:
 2. Either:
    - **Ollama Cloud** — sign up at <https://ollama.com>, create an API key,
      set `OLLAMA_API_KEY=...` in your `.env`, and set
-     `OLLAMA_HOST = "https://ollama.com"` in `config.py`.
-   - **Local Ollama** — install Ollama, `ollama pull qwen2.5-vl`, run
+     `OLLAMA_HOST = "https://ollama.com"` in `config.py`. Ollama Cloud only
+     serves its cloud models, so also set `OLLAMA_MODEL` to a vision-capable
+     one from <https://ollama.com/search?c=cloud>.
+   - **Local Ollama** — install Ollama, `ollama pull qwen2.5vl`, run
      `ollama serve`. Leave `OLLAMA_HOST = None` (defaults to
      `http://localhost:11434`).
 3. Set `JUDGE_BACKEND = "ollama"` in `config.py`.
@@ -341,10 +350,10 @@ Setup:
 Honest tradeoffs:
 - **Decision quality** on a 7-screenshot judgment is meaningfully worse than
   Sonnet — expect more wrong skips on good profiles and more generic openers.
-- **Tool-calling reliability** varies by model. `qwen2.5-vl` is the best of
+- **Tool-calling reliability** varies by model. `qwen2.5vl` is the best of
   the open-weight options as of this writing. If you see `RuntimeError:
   Ollama (...) did not return a usable submit_decision call`, try a larger
-  variant (`qwen2.5-vl:32b`) or switch to `llama3.2-vision`.
+  variant (`qwen2.5vl:32b`) or switch to `llama3.2-vision`.
 - The `matches_scan.py` analytics scrape still uses Anthropic — it's a
   separate tool, not the swipe loop, and the swap there isn't wired up.
 
