@@ -130,10 +130,10 @@ EFFORT = "medium"  # low | medium | high
 
 # ---------- Ollama settings (when JUDGE_BACKEND == "ollama") ----------
 # Vision-capable models that handle multiple images per turn:
-#   "qwen2.5-vl"        — strong all-around vision model (recommended)
-#   "qwen2.5-vl:7b"     — smaller, faster, weaker
+#   "qwen2.5vl"         — strong all-around vision model (recommended)
+#   "qwen2.5vl:7b"      — smaller, faster, weaker
 #   "llama3.2-vision"   — alternative; tool-calling can be flakier
-OLLAMA_MODEL = "qwen2.5-vl"
+OLLAMA_MODEL = "qwen2.5vl"
 
 # OLLAMA_HOST: None or "" -> default http://localhost:11434
 #              "https://ollama.com" -> Ollama Cloud (requires OLLAMA_API_KEY)
