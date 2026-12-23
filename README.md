@@ -22,7 +22,8 @@
   <a href="#writing-your-own-mode">Modes</a> ·
   <a href="#backends-anthropic-api-vs-ollama-free">Backends</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="LICENSE">License</a>
+  <a href="LICENSE">License</a> ·
+  <a href="https://discord.gg/MXBYHMpWk8">Discord</a>
 </p>
 
 <p align="center">
@@ -230,6 +231,9 @@ To write your own:
 5. Point `ACTIVE_MODE` in `config.py` at the new file (use the value of its
    `NAME` field, not the filename), or pass `--mode <your_name>` on the
    command line.
+
+Wrote one that works? [Come show me in the Discord](https://discord.gg/MXBYHMpWk8). Keep other
+people's profiles out of your screenshots.
 
 ### Calibration (the optional extras)
 
